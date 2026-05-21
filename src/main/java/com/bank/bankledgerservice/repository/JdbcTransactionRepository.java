@@ -44,7 +44,7 @@ public class JdbcTransactionRepository implements TransactionRepository {
                 """;
         return jdbcTemplate.query(sql, (rs, rowNum) -> new IncomingTransactionResponse(
                 rs.getLong("id"), rs.getBigDecimal("amount"), rs.getString("category"),
-                rs.getString("receiver_name"), rs.getTimestamp("transaction_date").toLocalDateTime(),
+                rs.getTimestamp("transaction_date").toLocalDateTime(),
                 rs.getBigDecimal("running_total")), receiverAccountId);
     }
 }
