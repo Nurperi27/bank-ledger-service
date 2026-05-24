@@ -89,3 +89,5 @@ select category, sum(amount) as total_spent, count(*) as operations_count from t
 
 --№3: Текущий балаонс и общая сумма входящих переводах (Аналитическое окно). Вывести список всех транзакций, где счет №1 был получателем, и в отдельной колонке выводить нарастающий итог (сколько денег суммарно пришло на счет к моменту этой операции)
 select id, amount, category, transaction_date, sum(amount) over (partition by receiver_account_id order by transaction_date) as running_total from transactions where receiver_account_id = 1;
+
+#http://localhost:8080/api/transactions/analytics?accountId=1
