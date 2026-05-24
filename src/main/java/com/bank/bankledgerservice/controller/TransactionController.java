@@ -1,17 +1,16 @@
 package com.bank.bankledgerservice.controller;
 
+import com.bank.bankledgerservice.dto.request.TransferRequest;
 import com.bank.bankledgerservice.dto.response.CategoryAnalyticsResponse;
 import com.bank.bankledgerservice.dto.response.ExpenseWithReceiverResponse;
 import com.bank.bankledgerservice.dto.response.IncomingTransactionResponse;
 import com.bank.bankledgerservice.model.Transaction;
 import com.bank.bankledgerservice.repository.JdbcTransactionRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -38,5 +37,11 @@ public class TransactionController {
     @GetMapping("/incoming")
     public List<IncomingTransactionResponse> getIncomingWithRunningTotal(@RequestParam Long accountId) {
         return jdbcTransactionRepository.getIncomingWithRunningTotal(accountId);
+    }
+
+    @PostMapping("/transfer")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void transfer(@RequestBody TransferRequest transferRequest) {
+        jdbcTransactionRepository.transfer(transferRequest);
     }
 }

@@ -1,5 +1,6 @@
 package com.bank.bankledgerservice.repository;
 
+import com.bank.bankledgerservice.dto.request.TransferRequest;
 import com.bank.bankledgerservice.dto.response.CategoryAnalyticsResponse;
 import com.bank.bankledgerservice.dto.response.ExpenseWithReceiverResponse;
 import com.bank.bankledgerservice.dto.response.IncomingTransactionResponse;
@@ -7,6 +8,7 @@ import com.bank.bankledgerservice.exception.AccountNotFoundException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -53,5 +55,13 @@ public class JdbcTransactionRepository implements TransactionRepository {
                 rs.getBigDecimal("running_total")), receiverAccountId);
         if(result.isEmpty()) throw new AccountNotFoundException("Account not found");
         return result;
+    }
+
+    @Override
+    public void transfer(TransferRequest transferRequest) {
+        String sql = """
+                INSERT INTO transactions (sender_account_id, receiver_account_id, amount, category, description, transaction_date) VALUES (?, ?, ?, ?, ?, ?)
+                """;
+        jdbcTemplate.update(sql, transferRequest.senderAccountId(), transferRequest.receiverAccountId(), transferRequest.amount(), transferRequest.category(), transferRequest.description(), LocalDateTime.now());
     }
 }
